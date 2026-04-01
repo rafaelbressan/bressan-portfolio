@@ -11,7 +11,7 @@
 
 ### Home (Index)
 
-- **Header:** Name ("Rafael Bressan") + role ("Product Designer & Venture Builder") in the top-left. Small, uppercase, tracked type.
+- **Header:** Custom SVG logo (Helvetica Neue letterforms with bottom portions cropped) in the top-left. The SVG reads "bressan" with the distinctive cut effect. Below or beside it, role text ("Product Designer & Venture Builder") in small tracked type.
 - **Project Grid:** 2-column grid of project cards. Each card has:
   - Thumbnail placeholder (gray `#f0f0f0` box, replaced with real images later)
   - Project name (14px, medium weight)
@@ -32,7 +32,8 @@
     - Outcome: results, acquisition, metrics
     - Year
   - **Right column (fluid):** Stacked image placeholders. Gray boxes that will be replaced with project screenshots/mockups.
-- **Responsive:** On mobile (below ~768px), columns stack vertically: title, text sections, then images.
+- **Credits section:** Below the two-column layout, a credits block listing team members by role. Styled like Bocai's project pages: role label (uppercase, tracked, 11px, `#888`) with names underneath (13px, `#333`). Data comes from a `credits` array in frontmatter, each entry having `role` and `name` fields.
+- **Responsive:** On mobile (below ~768px), columns stack vertically: title, text sections, images, then credits.
 
 ### Projects (Content)
 
@@ -133,6 +134,11 @@ thumbnail: "/images/work/trampolin/thumb.jpg"  # optional, placeholder if missin
 images:                                          # optional, gallery on project page
   - "/images/work/trampolin/01.jpg"
   - "/images/work/trampolin/02.jpg"
+credits:                                         # optional, team credits
+  - role: "Creative Direction"
+    name: "Rafael Bressan"
+  - role: "Engineering"
+    name: "Lucas Pérez"
 ```
 
 Body content is free-form Markdown rendered below the two-column metadata section. The left column reads directly from frontmatter fields: `subtitle` for Context, `role` for Role, `outcome` for Outcome, `year` for Year.
@@ -141,6 +147,22 @@ Body content is free-form Markdown rendered below the two-column metadata sectio
 
 - Desktop: > 768px (two-column grid on home, two-column split on project)
 - Mobile: <= 768px (single column, stacked layout)
+
+### SEO
+
+- **Meta tags:** Title, description, and Open Graph tags on every page. Home page: "Rafael Bressan — Product Designer & Venture Builder". Project pages: "[Project Name] — Rafael Bressan".
+- **Open Graph images:** Auto-generated or static OG image per page for link previews.
+- **Semantic HTML:** Proper heading hierarchy (h1 for page title, h2 for sections). `<main>`, `<article>`, `<nav>`, `<footer>` landmarks.
+- **Sitemap:** Auto-generated via Astro's `@astrojs/sitemap` integration.
+- **robots.txt:** Allow all crawling.
+- **Canonical URLs:** Set on every page.
+- **Performance:** Static HTML with no JS bundle = fast Core Web Vitals by default. Lazy-load project images when added.
+
+### Logo
+
+- Custom SVG (`logo.svg`) in `public/` directory. Helvetica Neue letterforms spelling "bressan" with bottom portions cropped for a distinctive cut effect.
+- Used in header on all pages. Inline SVG for crisp rendering and color control.
+- Links to home page.
 
 ---
 
@@ -154,12 +176,13 @@ Body content is free-form Markdown rendered below the two-column metadata sectio
 - Four project content files with frontmatter (body text placeholder for Rafael to fill)
 - Vercel deployment config
 - Responsive mobile layout
+- SEO: meta tags, OG tags, sitemap, robots.txt, semantic HTML, canonical URLs
+- Logo SVG integration in header
 
 **Out of scope:**
 - Real project images (Rafael adds later)
 - Written case study narratives (Rafael writes later)
 - About page
-- SEO optimization
 - Analytics
 - Dark mode
 - Contact form
