@@ -14,8 +14,10 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
             <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />
           )}
         </div>
-        <h2>{project.data.title}</h2>
-        <span class="meta">{project.data.subtitle} — {project.data.year}</span>
+        <div class="project-card-info">
+          <h2>{project.data.title}</h2>
+          <span class="meta">{project.data.subtitle} — {project.data.year}</span>
+        </div>
       </a>
     ))}
   </section>

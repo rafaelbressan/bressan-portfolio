@@ -27,10 +27,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <header class="site-header">
-      <nav>
+      <nav class="site-nav">
         <a href="/" aria-label="Home">
           <svg class="site-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672.88 97.8" fill="currentColor">
             <path d="M24.79,82.21c0-8.87,2.04-15.89,6.11-21.05,4.07-5.16,9.57-7.75,16.5-7.75s12.06,2.61,16.13,7.84c4.07,5.23,6.11,12.15,6.11,20.78,0,6.11-.96,11.35-2.84,15.77h27.22c1.12-4.9,1.68-10.22,1.68-15.96,0-13.98-3.59-25.52-10.75-34.63-7.17-9.11-17.01-13.67-29.53-13.67s-22.42,4.56-29.71,13.67V0H0v97.8h27.48c-1.78-4.34-2.68-9.53-2.68-15.59Z"/>
@@ -42,7 +47,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
             <path d="M610.18,79.3c0-16.53,6.81-24.79,20.42-24.79,6.32,0,10.57,1.73,12.76,5.19,2.19,3.46,3.28,8.54,3.28,15.22v22.88h26.25v-30.9c0-10.82-2.92-19.14-8.75-24.97-5.83-5.83-13.79-8.75-23.88-8.75-13,0-23.39,5.23-31.17,15.68v-13.12h-24.61v62.07h25.7v-18.51Z"/>
           </svg>
         </a>
-        <div class="site-role">Product Designer & Venture Builder</div>
+        <div class="site-nav-links">
+          <a href="/" class="site-nav-link">Work</a>
+          <a href="mailto:rafaelbressan@email.com" class="site-nav-link">Contact</a>
+        </div>
       </nav>
     </header>
 
