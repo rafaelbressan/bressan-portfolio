@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t } from '../../i18n';
+
+const lang = 'pt';
+---
+
+<Base title="Sobre — Rafael Bressan" description="Product Designer & Venture Builder no Rio de Janeiro" lang={lang}>
+  <div class="about-layout">
+    <div class="about-photo">
+      <img src="/images/portrait.jpg" alt="Rafael Bressan" />
+    </div>
+
+    <div class="about-content">
+      <h1 class="project-title">{t(lang, 'about.title')}</h1>
+
+      <article class="about-bio">
+        <p>{t(lang, 'about.bio')}</p>
+      </article>
+
+      <div class="about-meta">
+        <div class="project-meta-section">
+          <div class="label">{t(lang, 'about.location.label')}</div>
+          <div class="body-text">{t(lang, 'about.location')}</div>
+        </div>
+        <div class="project-meta-section">
+          <div class="label">{t(lang, 'about.currently.label')}</div>
+          <div class="body-text">{t(lang, 'about.currently')}</div>
+        </div>
+        <div class="project-meta-section">
+          <div class="label">{t(lang, 'about.previously.label')}</div>
+          <div class="body-text">{t(lang, 'about.previously')}</div>
+        </div>
+        <div class="project-meta-section">
+          <div class="label">{t(lang, 'about.focus.label')}</div>
+          <div class="body-text">{t(lang, 'about.focus')}</div>
+        </div>
+        <div class="project-meta-section">
+          <div class="label">{t(lang, 'about.contact.label')}</div>
+          <div class="body-text"><a href="mailto:rafaelbressan@email.com">rafaelbressan@email.com</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-photo {
+    background: #f0f0f0;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    position: sticky;
+    top: 48px;
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .about-content {
+    padding-top: 8px;
+  }
+
+  .about-bio {
+    margin-bottom: 64px;
+    max-width: 520px;
+  }
+
+  .about-bio p {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 22px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .about-layout {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .about-photo {
+      aspect-ratio: 4 / 3;
+      position: static;
+    }
+  }
+</style>

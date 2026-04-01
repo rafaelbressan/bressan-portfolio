@@ -50,20 +50,20 @@ img {
 }
 
 .label {
-  font-size: 12px;
+  font-size: 14px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: #888;
 }
 
 .body-text {
-  font-size: 15px;
+  font-size: 18px;
   line-height: 1.7;
   color: #333;
 }
 
 .meta {
-  font-size: 13px;
+  font-size: 15px;
   color: #888;
 }
 
@@ -79,7 +79,7 @@ img {
 }
 
 .site-logo {
-  width: 120px;
+  width: 180px;
   height: auto;
 }
 
@@ -89,7 +89,7 @@ img {
 }
 
 .site-nav-link {
-  font-size: 13px;
+  font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #000;
@@ -101,10 +101,41 @@ img {
   text-decoration: none;
 }
 
+.site-lang-switch {
+  opacity: 0.4;
+  font-size: 12px !important;
+}
+
+.site-lang-switch:hover {
+  opacity: 1;
+}
+
+/* Home Intro */
+.home-intro {
+  margin-bottom: 64px;
+  max-width: 720px;
+}
+
+.home-headline {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #888;
+  margin-bottom: 16px;
+}
+
+.home-bio {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 28px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #333;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 80px;
-  font-size: 11px;
+  font-size: 14px;
   color: #999;
 }
 
@@ -151,36 +182,36 @@ img {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 24px;
+  padding: 32px;
 }
 
 .project-card h2 {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 24px;
+  font-size: 32px;
   font-weight: 400;
   color: #000;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .project-card .meta {
-  font-size: 13px;
+  font-size: 15px;
   color: #555;
 }
 
 /* Project Page */
 .project-title {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 48px;
+  font-size: 72px;
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.1;
-  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin-bottom: 16px;
 }
 
 .project-subtitle {
-  font-size: 15px;
+  font-size: 18px;
   color: #666;
-  margin-bottom: 56px;
+  margin-bottom: 64px;
 }
 
 .project-layout {
@@ -315,7 +346,7 @@ img {
 }
 
 .credit-item .body-text {
-  font-size: 13px;
+  font-size: 16px;
 }
 
 /* Project Body Content */
@@ -326,10 +357,10 @@ img {
 
 .project-body p {
   font-family: 'EB Garamond', Georgia, serif;
-  font-size: 19px;
-  line-height: 1.8;
+  font-size: 22px;
+  line-height: 1.75;
   color: #333;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 /* Responsive */
@@ -351,11 +382,15 @@ img {
   }
 
   .project-title {
-    font-size: 36px;
+    font-size: 44px;
   }
 
   .project-card h2 {
-    font-size: 18px;
+    font-size: 24px;
+  }
+
+  .site-logo {
+    width: 130px;
   }
 
   .project-gallery {

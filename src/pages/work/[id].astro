@@ -1,11 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { t } from '../../i18n';
+
+const lang = 'en';
 
 export async function getStaticPaths() {
   const projects = await getCollection('work');
   return projects.map((project) => ({
-    params: { id: project.id },
+    params: { id: project.data.slug },
     props: { project },
   }));
 }
@@ -14,7 +17,6 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, subtitle, role, outcome, year, images, credits } = project.data;
 
-/* Assign irregular grid classes to images for a dynamic layout */
 const layoutPatterns = [
   'gallery-full',
   'gallery-7', 'gallery-5',
@@ -28,26 +30,26 @@ const layoutPatterns = [
 const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.length];
 ---
 
-<Base title={`${title} — Rafael Bressan`} description={subtitle}>
+<Base title={`${title} — Rafael Bressan`} description={subtitle} lang={lang}>
   <h1 class="project-title">{title}</h1>
   <p class="project-subtitle">{subtitle} · {role} · {year}</p>
 
   <div class="project-layout">
     <div class="project-meta">
       <div class="project-meta-section">
-        <div class="label">Context</div>
+        <div class="label">{t(lang, 'project.context')}</div>
         <div class="body-text">{subtitle}</div>
       </div>
       <div class="project-meta-section">
-        <div class="label">Role</div>
+        <div class="label">{t(lang, 'project.role')}</div>
         <div class="body-text">{role}</div>
       </div>
       <div class="project-meta-section">
-        <div class="label">Outcome</div>
+        <div class="label">{t(lang, 'project.outcome')}</div>
         <div class="body-text">{outcome}</div>
       </div>
       <div class="project-meta-section">
-        <div class="label">Year</div>
+        <div class="label">{t(lang, 'project.year')}</div>
         <div class="body-text">{year}</div>
       </div>
     </div>
@@ -57,7 +59,6 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     </article>
   </div>
 
-  {/* Irregular image gallery */}
   <section class="project-gallery">
     {images && images.length > 0 ? (
       images.map((src, i) => (
@@ -93,7 +94,6 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     </section>
   )}
 
-  {/* Lightbox overlay */}
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
     <button class="lightbox-nav lightbox-prev" onclick="prevSlide(event)" aria-label="Previous">‹</button>

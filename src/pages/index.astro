@@ -1,14 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
+import { t } from '../i18n';
 
+const lang = 'en';
 const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<Base title="Rafael Bressan — Product Designer & Venture Builder">
+<Base title="Rafael Bressan — Product Designer & Venture Builder" lang={lang}>
+  <section class="home-intro">
+    <h1 class="home-headline">{t(lang, 'home.headline')}</h1>
+    <p class="home-bio">{t(lang, 'home.intro')}</p>
+  </section>
+
   <section class="project-grid">
     {projects.map((project) => (
-      <a href={`/work/${project.id}`} class="project-card">
+      <a href={`/work/${project.data.slug}`} class="project-card">
         <div class="project-thumb">
           {project.data.thumbnail && (
             <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />

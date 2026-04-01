@@ -1,0 +1,150 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { t } from '../../../i18n';
+
+const lang = 'pt';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('work-pt');
+  return projects.map((project) => ({
+    params: { id: project.data.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, subtitle, role, outcome, year, images, credits } = project.data;
+
+const layoutPatterns = [
+  'gallery-full',
+  'gallery-7', 'gallery-5',
+  'gallery-4', 'gallery-8',
+  'gallery-6', 'gallery-6',
+  'gallery-full',
+  'gallery-5', 'gallery-7',
+  'gallery-8', 'gallery-4',
+];
+
+const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.length];
+---
+
+<Base title={`${title} — Rafael Bressan`} description={subtitle} lang={lang}>
+  <h1 class="project-title">{title}</h1>
+  <p class="project-subtitle">{subtitle} · {role} · {year}</p>
+
+  <div class="project-layout">
+    <div class="project-meta">
+      <div class="project-meta-section">
+        <div class="label">{t(lang, 'project.context')}</div>
+        <div class="body-text">{subtitle}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">{t(lang, 'project.role')}</div>
+        <div class="body-text">{role}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">{t(lang, 'project.outcome')}</div>
+        <div class="body-text">{outcome}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">{t(lang, 'project.year')}</div>
+        <div class="body-text">{year}</div>
+      </div>
+    </div>
+
+    <article class="project-body">
+      <Content />
+    </article>
+  </div>
+
+  <section class="project-gallery">
+    {images && images.length > 0 ? (
+      images.map((src, i) => (
+        <div
+          class={`project-gallery-item ${getLayoutClass(i)}`}
+          data-lightbox-index={i}
+          onclick="openLightbox(this)"
+        >
+          <img src={src} alt={`${title} — imagem ${i + 1}`} loading="lazy" />
+        </div>
+      ))
+    ) : (
+      <>
+        <div class="project-gallery-item gallery-full" />
+        <div class="project-gallery-item gallery-7" />
+        <div class="project-gallery-item gallery-5" />
+        <div class="project-gallery-item gallery-4" />
+        <div class="project-gallery-item gallery-8" />
+        <div class="project-gallery-item gallery-6" />
+        <div class="project-gallery-item gallery-6" />
+      </>
+    )}
+  </section>
+
+  {credits && credits.length > 0 && (
+    <section class="project-credits">
+      {credits.map((credit) => (
+        <div class="credit-item">
+          <div class="label">{credit.role}</div>
+          <div class="body-text">{credit.name}</div>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Fechar">✕</button>
+    <button class="lightbox-nav lightbox-prev" onclick="prevSlide(event)" aria-label="Anterior">‹</button>
+    <img id="lightbox-img" src="" alt="" />
+    <button class="lightbox-nav lightbox-next" onclick="nextSlide(event)" aria-label="Proximo">›</button>
+    <div class="lightbox-counter" id="lightbox-counter"></div>
+  </div>
+</Base>
+
+<script is:inline>
+  const galleryItems = document.querySelectorAll('.project-gallery-item[data-lightbox-index]');
+  const sources = Array.from(galleryItems).map(el => el.querySelector('img')?.src).filter(Boolean);
+  let currentIndex = 0;
+
+  function openLightbox(el) {
+    const index = parseInt(el.dataset.lightboxIndex);
+    if (isNaN(index) || !sources[index]) return;
+    currentIndex = index;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(e) {
+    if (e.target.closest('.lightbox-nav') || e.target.closest('#lightbox-img')) return;
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function prevSlide(e) {
+    e.stopPropagation();
+    currentIndex = (currentIndex - 1 + sources.length) % sources.length;
+    updateLightbox();
+  }
+
+  function nextSlide(e) {
+    e.stopPropagation();
+    currentIndex = (currentIndex + 1) % sources.length;
+    updateLightbox();
+  }
+
+  function updateLightbox() {
+    document.getElementById('lightbox-img').src = sources[currentIndex];
+    document.getElementById('lightbox-counter').textContent = `${currentIndex + 1} / ${sources.length}`;
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox.classList.contains('active')) return;
+    if (e.key === 'Escape') { lightbox.classList.remove('active'); document.body.style.overflow = ''; }
+    if (e.key === 'ArrowLeft') { currentIndex = (currentIndex - 1 + sources.length) % sources.length; updateLightbox(); }
+    if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % sources.length; updateLightbox(); }
+  });
+</script>

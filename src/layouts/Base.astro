@@ -1,27 +1,43 @@
 ---
+import { getLangFromUrl, t, getLocalePath } from '../i18n';
+
 interface Props {
   title: string;
   description?: string;
+  lang?: 'en' | 'pt';
 }
 
+const currentLang = Astro.props.lang || getLangFromUrl(Astro.url);
 const { title, description = 'Rafael Bressan — Product Designer & Venture Builder' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const altLang = currentLang === 'en' ? 'pt' : 'en';
+const htmlLang = currentLang === 'pt' ? 'pt-BR' : 'en';
+
+/* Build alternate URL: swap /pt/ prefix */
+const pathname = Astro.url.pathname;
+const altPathname = currentLang === 'en'
+  ? `/pt${pathname}`
+  : pathname.replace(/^\/pt/, '') || '/';
+const altURL = new URL(altPathname, Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang={currentLang === 'en' ? 'en' : 'pt-BR'} href={canonicalURL} />
+    <link rel="alternate" hreflang={altLang === 'en' ? 'en' : 'pt-BR'} href={altURL} />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content={currentLang === 'pt' ? 'pt_BR' : 'en_US'} />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
@@ -36,7 +52,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   <body>
     <header class="site-header">
       <nav class="site-nav">
-        <a href="/" aria-label="Home">
+        <a href={getLocalePath(currentLang, '/')} aria-label="Home">
           <svg class="site-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 672.88 97.8" fill="currentColor">
             <path d="M24.79,82.21c0-8.87,2.04-15.89,6.11-21.05,4.07-5.16,9.57-7.75,16.5-7.75s12.06,2.61,16.13,7.84c4.07,5.23,6.11,12.15,6.11,20.78,0,6.11-.96,11.35-2.84,15.77h27.22c1.12-4.9,1.68-10.22,1.68-15.96,0-13.98-3.59-25.52-10.75-34.63-7.17-9.11-17.01-13.67-29.53-13.67s-22.42,4.56-29.71,13.67V0H0v97.8h27.48c-1.78-4.34-2.68-9.53-2.68-15.59Z"/>
             <path d="M137.82,86.77c0-9.11,2.01-16.38,6.02-21.78,4.01-5.41,10.27-8.11,18.77-8.11,3.04,0,6.38.36,10.03,1.09v-23.88c-2.55-.36-4.44-.55-5.65-.55-14.1,0-24.24,6.5-30.44,19.5v-17.32h-24.61v62.07h25.88v-11.03Z"/>
@@ -48,8 +64,10 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
           </svg>
         </a>
         <div class="site-nav-links">
-          <a href="/" class="site-nav-link">Work</a>
-          <a href="mailto:rafaelbressan@email.com" class="site-nav-link">Contact</a>
+          <a href={getLocalePath(currentLang, '/')} class="site-nav-link">{t(currentLang, 'nav.work')}</a>
+          <a href={getLocalePath(currentLang, '/about')} class="site-nav-link">{t(currentLang, 'nav.about')}</a>
+          <a href="mailto:rafaelbressan@email.com" class="site-nav-link">{t(currentLang, 'nav.contact')}</a>
+          <a href={altPathname} class="site-nav-link site-lang-switch">{altLang.toUpperCase()}</a>
         </div>
       </nav>
     </header>
@@ -59,7 +77,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
     </main>
 
     <footer class="site-footer">
-      Rio de Janeiro — rafaelbressan@email.com
+      {t(currentLang, 'footer.location')} — rafaelbressan@email.com
     </footer>
   </body>
 </html>
