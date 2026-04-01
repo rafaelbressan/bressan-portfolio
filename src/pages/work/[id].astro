@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('work');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, subtitle, role, outcome, year, images, credits } = project.data;
+---
+
+<Base title={`${title} — Rafael Bressan`} description={subtitle}>
+  <a href="/" class="project-back">← Back</a>
+
+  <h1 class="project-title">{title}</h1>
+  <p class="project-subtitle">{subtitle} · {role} · {year}</p>
+
+  <div class="project-layout">
+    <div class="project-meta">
+      <div class="project-meta-section">
+        <div class="label">Context</div>
+        <div class="body-text">{subtitle}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">Role</div>
+        <div class="body-text">{role}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">Outcome</div>
+        <div class="body-text">{outcome}</div>
+      </div>
+      <div class="project-meta-section">
+        <div class="label">Year</div>
+        <div class="body-text">{year}</div>
+      </div>
+    </div>
+
+    <div class="project-images">
+      {images && images.length > 0 ? (
+        images.map((src) => (
+          <div class="project-image-placeholder">
+            <img src={src} alt={`${title} project image`} loading="lazy" />
+          </div>
+        ))
+      ) : (
+        <>
+          <div class="project-image-placeholder" />
+          <div class="project-image-placeholder" />
+          <div class="project-image-placeholder" />
+        </>
+      )}
+    </div>
+  </div>
+
+  <article class="project-body">
+    <Content />
+  </article>
+
+  {credits && credits.length > 0 && (
+    <section class="project-credits">
+      {credits.map((credit) => (
+        <div class="credit-item">
+          <div class="label">{credit.role}</div>
+          <div class="body-text">{credit.name}</div>
+        </div>
+      ))}
+    </section>
+  )}
+</Base>
