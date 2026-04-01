@@ -1,7 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <Base title="Rafael Bressan — Product Designer & Venture Builder">
-  <p class="body-text">Portfolio coming soon.</p>
+  <section class="project-grid">
+    {projects.map((project) => (
+      <a href={`/work/${project.id}`} class="project-card">
+        <div class="project-thumb">
+          {project.data.thumbnail && (
+            <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />
+          )}
+        </div>
+        <h2>{project.data.title}</h2>
+        <span class="meta">{project.data.subtitle} — {project.data.year}</span>
+      </a>
+    ))}
+  </section>
 </Base>
