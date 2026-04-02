@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, subtitle, role, outcome, year, images, credits } = project.data;
+const { title, subtitle, role, outcome, year, images, credits, links } = project.data;
 
 const layoutPatterns = [
   'gallery-full',
@@ -52,6 +52,14 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
         <div class="label">{t(lang, 'project.year')}</div>
         <div class="body-text">{year}</div>
       </div>
+      {links && links.length > 0 && (
+        <div class="project-meta-section">
+          <div class="label">Links</div>
+          {links.map((link) => (
+            <div class="body-text"><a href={link.url} target="_blank" rel="noopener">{link.label} ↗</a></div>
+          ))}
+        </div>
+      )}
     </div>
 
     <article class="project-body">

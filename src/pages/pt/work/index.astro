@@ -1,0 +1,26 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { t } from '../../../i18n';
+
+const lang = 'pt';
+const projects = (await getCollection('work-pt')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base title="Trabalho — Rafael Bressan" lang={lang}>
+  <section class="project-grid">
+    {projects.map((project) => (
+      <a href={`/pt/work/${project.data.slug}`} class="project-card">
+        <div class="project-thumb">
+          {project.data.thumbnail && (
+            <img src={project.data.thumbnail} alt={project.data.title} loading="lazy" />
+          )}
+        </div>
+        <div class="project-card-info">
+          <h2>{project.data.title}</h2>
+          <span class="meta">{project.data.subtitle} — {project.data.year}</span>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>

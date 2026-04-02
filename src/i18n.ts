@@ -5,20 +5,28 @@ export const languages = {
 
 export const defaultLang = 'en';
 
+/* Shared site-wide constants (language-independent) */
+export const site = {
+  name: 'Rafael Bressan',
+  email: 'rafael@bressan.com.br',
+  linkedin: 'https://linkedin.com/in/rafaelbressan',
+  linkedinHandle: 'in/rafaelbressan',
+};
+
 export const ui = {
   en: {
     'nav.work': 'Work',
     'nav.about': 'About',
     'nav.contact': 'Contact',
     'home.headline': 'Product Designer & Venture Builder',
-    'home.intro': 'Designing products and building ventures at the intersection of finance, technology, and user experience. Currently at Stone, previously co-founded Trampolin (acquired by Stone), InvestTools, and NG.Cash.',
+    'home.intro': 'Designing products and building ventures at the intersection of finance, technology, and user experience. Currently at Stone, previously co-founded Trampolin (acquired by Stone), Investtools, and NG.Cash.',
     'about.title': 'About',
     'about.location.label': 'Location',
     'about.location': 'Rio de Janeiro, Brazil',
     'about.currently.label': 'Currently',
     'about.currently': 'Specialist Product Designer at Stone',
     'about.previously.label': 'Previously',
-    'about.previously': 'Co-founder at Trampolin (acq. by Stone), InvestTools, NG.Cash',
+    'about.previously': 'Co-founder at Trampolin (acq. by Stone), Investtools, NG.Cash',
     'about.focus.label': 'Focus',
     'about.focus': 'Product Design, Branding, Venture Building',
     'about.contact.label': 'Contact',

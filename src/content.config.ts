@@ -5,13 +5,21 @@ import { z } from 'astro/zod';
 const workSchema = z.object({
   title: z.string(),
   subtitle: z.string(),
-  year: z.number(),
+  year: z.string(),
   role: z.string(),
   outcome: z.string(),
   order: z.number(),
   slug: z.string(),
   thumbnail: z.string().optional(),
   images: z.array(z.string()).optional(),
+  links: z
+    .array(
+      z.object({
+        label: z.string(),
+        url: z.string(),
+      })
+    )
+    .optional(),
   credits: z
     .array(
       z.object({

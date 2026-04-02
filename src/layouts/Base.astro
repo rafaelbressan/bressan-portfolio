@@ -1,5 +1,5 @@
 ---
-import { getLangFromUrl, t, getLocalePath } from '../i18n';
+import { getLangFromUrl, t, getLocalePath, site } from '../i18n';
 
 interface Props {
   title: string;
@@ -29,6 +29,14 @@ const altURL = new URL(altPathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="alternate" hreflang={currentLang === 'en' ? 'en' : 'pt-BR'} href={canonicalURL} />
     <link rel="alternate" hreflang={altLang === 'en' ? 'en' : 'pt-BR'} href={altURL} />
 
@@ -38,11 +46,15 @@ const altURL = new URL(altPathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:locale" content={currentLang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <meta property="og:image" content={new URL('/android-chrome-512x512.png', Astro.site)} />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/android-chrome-512x512.png', Astro.site)} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,9 +76,8 @@ const altURL = new URL(altPathname, Astro.site);
           </svg>
         </a>
         <div class="site-nav-links">
-          <a href={getLocalePath(currentLang, '/')} class="site-nav-link">{t(currentLang, 'nav.work')}</a>
+          <a href={getLocalePath(currentLang, '/work')} class="site-nav-link">{t(currentLang, 'nav.work')}</a>
           <a href={getLocalePath(currentLang, '/about')} class="site-nav-link">{t(currentLang, 'nav.about')}</a>
-          <a href="mailto:rafaelbressan@email.com" class="site-nav-link">{t(currentLang, 'nav.contact')}</a>
           <a href={altPathname} class="site-nav-link site-lang-switch">{altLang.toUpperCase()}</a>
         </div>
       </nav>
@@ -77,8 +88,23 @@ const altURL = new URL(altPathname, Astro.site);
     </main>
 
     <footer class="site-footer">
-      {t(currentLang, 'footer.location')} — rafaelbressan@email.com
+      {t(currentLang, 'footer.location')} — {site.email}
     </footer>
+
+    <script is:inline>
+      const colors = [
+        '#E63946','#457B9D','#2A9D8F','#E9C46A','#F4A261',
+        '#264653','#6A4C93','#1982C4','#FF595E','#8AC926',
+        '#D62828','#F77F00','#FCBF49','#003049','#588157',
+        '#3A86FF','#FB5607','#FF006E','#8338EC','#FFBE0B',
+        '#06D6A0','#118AB2','#073B4C','#EF476F','#FFD166',
+        '#5E60CE','#48BFE3','#56CFE1','#64DFDF','#72EFDD',
+        '#9B5DE5','#F15BB5','#FEE440','#00BBF9','#00F5D4',
+        '#B5179E','#7209B7','#560BAD','#480CA8','#3F37C9',
+        '#4CC9F0','#4361EE','#3A0CA3','#7678ED','#F72585',
+      ];
+      document.documentElement.style.setProperty('--logo-hover-color', colors[Math.floor(Math.random() * colors.length)]);
+    </script>
   </body>
 </html>
 

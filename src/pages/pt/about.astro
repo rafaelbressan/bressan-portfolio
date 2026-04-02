@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t } from '../../i18n';
+import { t, site } from '../../i18n';
 
 const lang = 'pt';
 ---
@@ -29,7 +29,7 @@ const lang = 'pt';
         </div>
         <div class="project-meta-section">
           <div class="label">{t(lang, 'about.previously.label')}</div>
-          <div class="body-text">{t(lang, 'about.previously')}</div>
+          <div class="body-text">Co-fundador da <a href="/pt/work/trampolin">Trampolin</a> (adq. pela <a href="https://www.stone.com.br" target="_blank" rel="noopener">Stone</a>), <a href="/pt/work/investtools">InvestTools</a>, <a href="https://www.ng.cash" target="_blank" rel="noopener">NG.Cash</a></div>
         </div>
         <div class="project-meta-section">
           <div class="label">{t(lang, 'about.focus.label')}</div>
@@ -37,7 +37,11 @@ const lang = 'pt';
         </div>
         <div class="project-meta-section">
           <div class="label">{t(lang, 'about.contact.label')}</div>
-          <div class="body-text"><a href="mailto:rafaelbressan@email.com">rafaelbressan@email.com</a></div>
+          <div class="body-text"><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        </div>
+        <div class="project-meta-section">
+          <div class="label">LinkedIn</div>
+          <div class="body-text"><a href={site.linkedin} target="_blank" rel="noopener">{site.linkedinHandle}</a></div>
         </div>
       </div>
     </div>
@@ -48,16 +52,16 @@ const lang = 'pt';
   .about-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 64px;
+    gap: var(--space-6);
     align-items: start;
   }
 
   .about-photo {
-    background: #f0f0f0;
+    background: var(--color-surface);
     aspect-ratio: 3 / 4;
     overflow: hidden;
     position: sticky;
-    top: 48px;
+    top: var(--space-5);
   }
 
   .about-photo img {
@@ -67,26 +71,26 @@ const lang = 'pt';
   }
 
   .about-content {
-    padding-top: 8px;
+    padding-top: var(--space-1);
   }
 
   .about-bio {
-    margin-bottom: 64px;
+    margin-bottom: var(--space-6);
     max-width: 520px;
   }
 
   .about-bio p {
-    font-family: 'EB Garamond', Georgia, serif;
-    font-size: 22px;
-    line-height: 1.75;
-    color: #333;
-    margin-bottom: 24px;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    line-height: 1.4;
+    color: var(--color-body);
+    margin-bottom: var(--space-3);
   }
 
   @media (max-width: 768px) {
     .about-layout {
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: var(--space-5);
     }
 
     .about-photo {
