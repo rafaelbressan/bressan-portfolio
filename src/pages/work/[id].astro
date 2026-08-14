@@ -17,17 +17,18 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, subtitle, role, outcome, year, images, credits, links } = project.data;
 
-const layoutPatterns = [
-  'gallery-full',
-  'gallery-7', 'gallery-5',
-  'gallery-4', 'gallery-8',
-  'gallery-6', 'gallery-6',
-  'gallery-full',
-  'gallery-5', 'gallery-7',
-  'gallery-8', 'gallery-4',
-];
-
-const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.length];
+// TODO: restore gallery layout patterns when images are ready
+// const layoutPatterns = [
+//   'gallery-full',
+//   'gallery-7', 'gallery-5',
+//   'gallery-4', 'gallery-8',
+//   'gallery-6', 'gallery-6',
+//   'gallery-full',
+//   'gallery-5', 'gallery-7',
+//   'gallery-8', 'gallery-4',
+// ];
+//
+// const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.length];
 ---
 
 <Base title={`${title} — Rafael Bressan`} description={subtitle} lang={lang}>
@@ -67,6 +68,7 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     </article>
   </div>
 
+  <!-- TODO: restore gallery when images are ready
   <section class="project-gallery">
     {images && images.length > 0 ? (
       images.map((src, i) => (
@@ -90,6 +92,7 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
       </>
     )}
   </section>
+  -->
 
   {credits && credits.length > 0 && (
     <section class="project-credits">
@@ -102,6 +105,7 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     </section>
   )}
 
+  <!-- TODO: restore lightbox when images are ready
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lightbox-close" onclick="closeLightbox(event)" aria-label="Close">✕</button>
     <button class="lightbox-nav lightbox-prev" onclick="prevSlide(event)" aria-label="Previous">‹</button>
@@ -109,8 +113,10 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     <button class="lightbox-nav lightbox-next" onclick="nextSlide(event)" aria-label="Next">›</button>
     <div class="lightbox-counter" id="lightbox-counter"></div>
   </div>
+  -->
 </Base>
 
+<!-- TODO: restore lightbox script when images are ready
 <script is:inline>
   const galleryItems = document.querySelectorAll('.project-gallery-item[data-lightbox-index]');
   const sources = Array.from(galleryItems).map(el => el.querySelector('img')?.src).filter(Boolean);
@@ -156,3 +162,4 @@ const getLayoutClass = (index: number) => layoutPatterns[index % layoutPatterns.
     if (e.key === 'ArrowRight') { currentIndex = (currentIndex + 1) % sources.length; updateLightbox(); }
   });
 </script>
+-->

@@ -29,3 +29,6 @@ docs/
 .claude/
 .remember/
 .vercel
+
+# Material de referência local (fontes Helvetica licenciadas, screenshots) — não vai para repo público
+refs/

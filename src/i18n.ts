@@ -38,11 +38,11 @@ export const ui = {
     'project.year': 'Year',
   },
   pt: {
-    'nav.work': 'Trabalho',
+    'nav.work': 'Trabalhos',
     'nav.about': 'Sobre',
     'nav.contact': 'Contato',
     'home.headline': 'Product Designer & Venture Builder',
-    'home.intro': 'Projetando produtos e construindo ventures na interseccao de financas, tecnologia e experiencia do usuario. Atualmente na Stone, anteriormente co-fundou Trampolin (adquirida pela Stone), InvestTools e NG.Cash.',
+    'home.intro': 'Projetando produtos e construindo ventures na intersecção de finanças, tecnologia e experiência do usuário. Atualmente na Stone, anteriormente co-fundou <a href="/pt/work/trampolin">Trampolin</a> (adquirida pela Stone) e <a href="https://www.ng.cash" target="_blank" rel="noopener">NG.Cash</a>.',
     'about.title': 'Sobre',
     'about.location.label': 'Localizacao',
     'about.location': 'Rio de Janeiro, Brasil',
